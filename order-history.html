@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Aura Script</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Prata&display=swap');
+
+        body{
+            background-image:url('https://www.transparenttextures.com/patterns/dark-wood.png');
+            background-color:#3d1c10;
+            color:#f4e4bc;
+            font-family:'Prata', serif;
+            min-height:100vh;
+            padding:60px 10%;
+        }
+
+        h2{
+            font-family:'Cinzel Decorative', cursive;
+            color:#d4af37;
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        #orders-list{
+            max-width:800px;
+            margin:auto;
+        }
+
+        .order-card{
+            background:rgba(20,10,5,0.6);
+            border:1px solid rgba(212,175,55,0.3);
+            padding:20px;
+            margin-bottom:20px;
+            border-radius:10px;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .status{
+            padding:6px 16px;
+            border-radius:30px;
+            font-size:0.75rem;
+            font-weight:bold;
+        }
+
+        .pending{
+            border:1px solid #d4af37;
+            color:#d4af37;
+        }
+
+        .delivered{
+            border:1px solid #4CAF50;
+            color:#4CAF50;
+        }
+
+        .receive-btn{
+            margin-top:12px;
+            background:#d4af37;
+            color:#3d1c10;
+            border:none;
+            padding:8px 15px;
+            border-radius:5px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        .receive-btn:hover{
+            opacity:0.9;
+        }
+
+        .no-orders{
+            text-align:center;
+            padding:50px;
+            border:1px dashed #d4af37;
+            border-radius:10px;
+        }
+
+        .back-home{
+            display:block;
+            width:fit-content;
+            margin:30px auto;
+            color:#d4af37;
+            text-decoration:none;
+            text-transform:uppercase;
+            font-size:0.8rem;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h2>Order History</h2>
+
+<div id="orders-list"></div>
+
+<a href="index.html" class="back-home">
+    <i class="fas fa-arrow-left"></i> Back to Home
+</a>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function(){
+
+    const ordersContainer = document.getElementById('orders-list');
+
+    // Dynamic Orders
+    let orders = JSON.parse(localStorage.getItem('userOrders'));
+
+    // Agar koi order nahi
+    if(!orders || orders.length === 0){
+
+        ordersContainer.innerHTML = `
+
+            <div class="no-orders">
+
+                <i class="fas fa-box-open"
+                style="font-size:3rem;color:#d4af37;margin-bottom:15px;"></i>
+
+                <p>No Orders Found</p>
+
+            </div>
+
+        `;
+
+        return;
+    }
+
+    // Orders show karna
+    displayOrders();
+
+    function displayOrders(){
+
+        ordersContainer.innerHTML = "";
+
+        orders.forEach((order,index)=>{
+
+            ordersContainer.innerHTML += `
+
+                <div class="order-card">
+
+                    <div>
+
+                        <h3 style="color:#d4af37;">
+                            ${order.productName}
+                        </h3>
+
+                        <p style="font-size:0.8rem;opacity:0.7;margin-top:5px;">
+                            Order Date : ${order.date}
+                        </p>
+
+                        ${
+                            !order.status ?
+
+                            `<button class="receive-btn"
+                            onclick="receiveOrder(${index})">
+
+                                Receive Order
+
+                            </button>`
+
+                            :
+
+                            ''
+                        }
+
+                    </div>
+
+                    <span class="status
+                    ${order.status ? 'delivered' : 'pending'}">
+
+                        ${order.status ? 'Delivered' : 'Pending'}
+
+                    </span>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+    // Global function
+    window.receiveOrder = function(index){
+
+        orders[index].status = true;
+
+        localStorage.setItem(
+            'userOrders',
+            JSON.stringify(orders)
+        );
+
+        displayOrders();
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

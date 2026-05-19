@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Aura Script Studio</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Prata&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(rgba(30, 13, 7, 0.85), rgba(30, 13, 7, 0.85)), 
+                        url('https://www.transparenttextures.com/patterns/dark-wood.png'), #3d1c10;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Prata', serif;
+            color: #f4e4bc;
+        }
+
+        /* Home Button */
+        .back-home {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            color: #d4af37;
+            text-decoration: none;
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .back-home:hover { color: #fff; text-shadow: 0 0 10px #d4af37; }
+
+        /* Signup Card */
+        .signup-container {
+            width: 450px;
+            padding: 50px 40px;
+            background: rgba(20, 10, 5, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-top: 4px solid #d4af37; /* Royal Accent Line */
+            border-radius: 15px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Cinzel Decorative', cursive;
+            color: #d4af37;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            opacity: 0.7;
+        }
+
+        /* Form Styling */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #d4af37;
+            font-size: 1rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 5px;
+            color: #fff;
+            outline: none;
+            transition: 0.4s;
+            font-family: 'Prata', serif;
+        }
+
+        .input-group input:focus {
+            border-color: #d4af37;
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Dynamic Button */
+        .signup-btn {
+            width: 100%;
+            padding: 15px;
+            background: #d4af37;
+            border: 1px solid #d4af37;
+            color: #3d1c10;
+            font-family: 'Cinzel Decorative', cursive;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.5s;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .signup-btn:hover {
+            background: #d4af37;
+            color: #3d1c10;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            transform: translateY(-3px);
+        }
+
+        /* Footer Link */
+        .login-link {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #f4e4bc;
+        }
+
+        .login-link a {
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login-link a:hover { text-decoration: underline; color: #fff; }
+
+    </style>
+</head>
+<body>
+
+
+    <div class="signup-container">
+        <h2>Register</h2>
+        <p class="subtitle">Join the Royal Artistry</p>
+        
+        <form id="signupForm">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="userName" placeholder="Your Full Name" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="userEmail" placeholder="Email Address" required>
+            </div>
+            
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="userPass" placeholder="Create Password" required>
+            </div>
+
+            <button type="submit" class="signup-btn">Create New Account</button>
+        </form>
+
+        <div class="login-link">
+            Already a member? <a href="login.html">Log In Here</a>
+        </div>
+    </div>
+<script>
+
+document.getElementById('signupForm').onsubmit = async function(e){
+
+    e.preventDefault();
+
+    const name = document.getElementById('userName').value;
+    const email = document.getElementById('userEmail').value;
+    const password = document.getElementById('userPass').value;
+
+    const userData = {
+        fullName: name,
+        email: email,
+        password: password
+    };
+
+    try {
+
+        const response = await fetch('register.php', {
+
+            method: 'POST',
+
+            headers: {
+                'Content-Type': 'application/json'
+            },
+
+            body: JSON.stringify(userData)
+
+        });
+
+        const result = await response.json();
+
+        if(result.status === "success"){
+
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userName', name);
+
+            Swal.fire({
+                title: 'Success',
+                text: 'Account Created',
+                icon: 'success'
+            }).then(() => {
+
+                window.location.href = "index.html";
+
+            });
+
+        }
+
+        else if(result.status === "exists"){
+
+            Swal.fire({
+                title: 'Email Exists',
+                text: 'Please Login',
+                icon: 'warning'
+            });
+
+        }
+
+    } catch(error){
+
+        alert("Server Error");
+
+    }
+
+}
+
+</script>
+</body>
+</html>

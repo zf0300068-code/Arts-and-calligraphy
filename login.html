@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Aura Script Studio</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Prata&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: linear-gradient(rgba(30, 13, 7, 0.8), rgba(30, 13, 7, 0.8)), 
+                        url('https://www.transparenttextures.com/patterns/dark-wood.png'), #3d1c10;
+            height: 100vh; display: flex; justify-content: center; align-items: center; font-family: 'Prata', serif;
+        }
+        .login-container {
+            width: 420px; padding: 50px 40px; background: rgba(20, 10, 5, 0.6);
+            backdrop-filter: blur(20px); border: 1px solid #d4af37; border-top: 5px solid #d4af37;
+            border-radius: 10px; position: relative;
+        }
+        .login-container::before {
+            content: "\f304"; font-family: "Font Awesome 5 Free"; font-weight: 900;
+            position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 60px; background: #d4af37; border-radius: 50%;
+            color: #3d1c10; display: flex; justify-content: center; align-items: center; font-size: 1.5rem;
+        }
+        h2 { font-family: 'Cinzel Decorative', cursive; color: #d4af37; text-align: center; font-size: 2.2rem; margin: 20px 0 10px; }
+        .subtitle { text-align: center; color: #f4e4bc; font-size: 0.75rem; letter-spacing: 3px; margin-bottom: 40px; opacity: 0.6; text-transform: uppercase; }
+        .input-group { position: relative; margin-bottom: 20px; }
+        .input-group i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #d4af37; }
+        .input-group input {
+            width: 100%; padding: 12px 15px 12px 45px; background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 4px; color: #fff; outline: none; border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+        }
+        .input-group input:focus { border-bottom: 2px solid #d4af37; background: rgba(212, 175, 55, 0.08); }
+        .login-btn {
+            width: 100%; padding: 15px; background: #d4af37; color: #3d1c10; border: none;
+            font-family: 'Cinzel Decorative', cursive; font-weight: bolder; cursor: pointer; text-transform: uppercase;
+        }
+        .login-btn:hover { background: #f4e4bc; box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+        .footer-links { margin-top: 30px; text-align: center; color: #f4e4bc; font-size: 0.9rem; }
+        .footer-links a { color: #d4af37; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Register</h2>
+        <p class="subtitle">Join the Royal Elite</p>
+        
+        <form id="signupForm">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="fullName" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="password" placeholder="Create Password" required>
+            </div>
+            <button type="submit" class="login-btn">REGISTER NOW</button>
+        </form>
+
+        <div class="footer-links">
+            Already a member? <a href="signup.html">Sign In Here</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').onsubmit = function(e) {
+            e.preventDefault();
+
+            // Backend Simulation (Data capture)
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+
+            // 1. Data ko LocalStorage mein save karna (Ye 'Backend' ka kaam karega)
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userName', name);
+            localStorage.setItem('userEmail', email);
+
+            // 2. Success Alert dikhana
+            Swal.fire({
+                title: 'Congratulations!',
+                text: `Welcome, ${name}! Your royal account is ready.`,
+                icon: 'success',
+                background: '#3d1c10',
+                color: '#f4e4bc',
+                confirmButtonColor: '#d4af37'
+            }).then(() => {
+                // 3. Home page (index.html) par bhejna
+                window.location.href = "index.html";
+            });
+        };
+        document.getElementById('signupForm').onsubmit = async function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('fullName').value;
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    const userData = {
+        fullName: name,
+        email: email,
+        password: password
+    };
+
+    try {
+        const response = await fetch('register.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(userData)
+        });
+
+        const result = await response.json();
+
+        if (result.status === "success") {
+            // LocalStorage mein sirf temp info save karein login status ke liye
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userName', name);
+
+            Swal.fire({
+                title: 'Congratulations!',
+                text: `Welcome, ${name}! Your royal account is ready.`,
+                icon: 'success',
+                background: '#3d1c10',
+                color: '#f4e4bc',
+                confirmButtonColor: '#d4af37'
+            }).then(() => {
+                window.location.href = "index.html";
+            });
+        } else if (result.status === "exists") {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Email Exists',
+                text: 'This email is already registered. Please Sign In.',
+                background: '#3d1c10',
+                color: '#f4e4bc'
+            });
+        } else {
+            alert("Error: " + result.message);
+        }
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Server connection failed.");
+    }
+};
+    </script>
+</body>
+</html>

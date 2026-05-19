@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Profile | Aura Script</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Prata&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            /* Home page wala background */
+            background-image: url('https://www.transparenttextures.com/patterns/dark-wood.png'); 
+            background-color: #3d1c10; 
+            background-size: cover;
+            background-attachment: fixed;
+            color: #f4e4bc;
+            font-family: 'Prata', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .profile-container {
+            width: 100%;
+            max-width: 850px;
+            background: rgba(20, 10, 5, 0.7);
+            backdrop-filter: blur(15px);
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .sidebar {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 40px 20px;
+            text-align: center;
+            border-right: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .avatar {
+            width: 120px; height: 120px;
+            background: #d4af37; color: #3d1c10;
+            border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 2.5rem; font-family: 'Cinzel Decorative', cursive;
+            margin: 0 auto 15px; border: 4px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+
+        /* Dynamic Online Status Indicator */
+        .status-dot {
+            width: 18px; height: 18px;
+            background: #4caf50; border: 3px solid #1e0d07;
+            border-radius: 50%; position: absolute;
+            bottom: 5px; right: 5px;
+            box-shadow: 0 0 10px #4caf50;
+        }
+
+        .main-content { padding: 40px; }
+        h2 { font-family: 'Cinzel Decorative', cursive; color: #d4af37; margin-bottom: 30px; }
+        
+        .info-item {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            padding-bottom: 10px;
+        }
+
+        label { color: #d4af37; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; }
+        p { font-size: 1.1rem; margin-top: 5px; }
+
+        .btn-group { display: flex; gap: 15px; margin-top: 30px; }
+        .btn {
+            flex: 1; padding: 12px; text-align: center;
+            border: 1px solid #d4af37; color: #d4af37;
+            text-decoration: none; font-size: 0.8rem;
+            transition: 0.3s; text-transform: uppercase;
+        }
+        .btn:hover { background: #d4af37; color: #3d1c10; }
+
+        @media (max-width: 600px) { .profile-container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <div class="profile-container">
+        <div class="sidebar">
+            <div class="avatar">
+                <span id="initials">??</span>
+                <div class="status-dot"></div>
+            </div>
+            <h4 id="short-name" style="color:#d4af37">User</h4>
+            <p style="font-size: 0.7rem; opacity: 0.6;">Online Now</p>
+        </div>
+
+        <div class="main-content">
+            <h2>Royal Identity</h2>
+            <div class="info-item">
+                <label>Full Name</label>
+                <p id="f-name">Loading...</p>
+            </div>
+            <div class="info-item">
+                <label>Email Address</label>
+                <p id="f-email">Loading...</p>
+            </div>
+            <div class="info-item">
+                <label>Member Since</label>
+                <p id="f-date">Processing...</p>
+            </div>
+
+            <div class="btn-group">
+                <a href="order-history.html" class="btn">Orders</a>
+                <a href="index.html" class="btn">Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const name = localStorage.getItem('userName') || "Guest User";
+            const email = localStorage.getItem('userEmail') || "No Email Found";
+
+            // Initials & First Name Logic
+            const parts = name.trim().split(/\s+/);
+            const initials = parts.length >= 2 ? (parts[0][0] + parts[1][0]) : parts[0][0];
+            
+            document.getElementById('initials').textContent = initials.toUpperCase();
+            document.getElementById('short-name').textContent = parts[0];
+            document.getElementById('f-name').textContent = name;
+            document.getElementById('f-email').textContent = email;
+
+            // DYNAMIC DATE: Agar storage mein date nahi hai to aaj ki date set kar do
+            if(!localStorage.getItem('joinDate')) {
+                const today = new Date().toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+                localStorage.setItem('joinDate', today);
+            }
+            document.getElementById('f-date').textContent = localStorage.getItem('joinDate');
+        });
+    </script>
+</body>
+</html>
